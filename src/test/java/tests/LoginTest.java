@@ -2,9 +2,11 @@ package tests;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import user.UserFactory;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class LoginTest extends BaseTest {
 
@@ -18,26 +20,26 @@ public class LoginTest extends BaseTest {
         };
     }
 
-    @DataProvider(name = "correctLoginData")
-    public Object[][] correctLoginData() {
-        return new Object[][]{
-                {"standard_user", "secret_sauce", "Products"}
-        };
-    }
+//    @DataProvider(name = "correctLoginData")
+//    public Object[][] correctLoginData() {
+//        return new Object[][]{
+//                {user, password, "Products"}
+//        };
+//    }
 
-    @Test(dataProvider = "correctLoginData", priority = 1, enabled = true, invocationCount = 1)
-    public void chekCorrectLogin(String user, String password, String title) {
+    @Test//(dataProvider = "correctLoginData", priority = 1, enabled = true, invocationCount = 1)
+    public void chekCorrectLogin() {
         loginPage.open();
-        loginPage.login(user, password);
+        loginPage.login(withAdminPermission());
 
         assertTrue(productsPage.isTitleDisplayed());
-        assertEquals(productsPage.getTitle(), title);
+        assertEquals(productsPage.getTitle(), "Products");
     }
 
-    @Test(dataProvider = "incorrectLoginData", priority = 2, enabled = true, invocationCount = 1)
+    @Test//(dataProvider = "incorrectLoginData", priority = 2, enabled = true, invocationCount = 1)
     public void chekIncorrectLogin(String user, String password, String errorMessage) {
         loginPage.open();
-        loginPage.login(user, password);
+        loginPage.login(withAdminPermission());
 
         assertTrue(loginPage.isErrorDisplayed());
         assertEquals(loginPage.getErrorText(), errorMessage);

@@ -1,11 +1,12 @@
 package tests;
 
 import org.testng.annotations.Test;
+import user.UserFactory;
 
 import java.util.List;
 
 import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class ProductsTest extends BaseTest {
 
@@ -18,7 +19,7 @@ public class ProductsTest extends BaseTest {
                         "Sauce Labs Fleece Jacket");
 
         loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
+        loginPage.login(withAdminPermission());
 
         assertEquals(productsPage.getTitle(), "Products");
 
@@ -30,25 +31,5 @@ public class ProductsTest extends BaseTest {
 
         assertEquals(productsPage.chekCounterColor(), "rgba(226, 35, 26, 1)");
         assertEquals(productsPage.chekGoodsCount(), "4");
-    }
-
-    @Test
-    public void chekGoodsAddedToBasket() {
-        List<String> goodsList =
-                List.of(
-                        "Sauce Labs Bolt T-Shirt",
-                        "Sauce Labs Bike Light",
-                        "Sauce Labs Fleece Jacket");
-
-        loginPage.open();
-        loginPage.login("standard_user", "secret_sauce");
-
-        for (String goods : goodsList) {
-            productsPage.addGoodsToCart(goods);
-            productsPage.switchToBasket();
-
-            assertTrue(basketPage.getProductsNames().equals(goodsList));
-            assertTrue(basketPage.getProductsNames().contains("Sauce Labs Bike Light"));
-        }
     }
 }

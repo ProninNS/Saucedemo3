@@ -8,6 +8,7 @@ import org.testng.annotations.BeforeMethod;
 import pages.BasketPage;
 import pages.LoginPage;
 import pages.ProductsPage;
+import utils.PropertyReader;
 
 import java.time.Duration;
 
@@ -28,7 +29,6 @@ public class BaseTest {
         loginPage = new LoginPage(driver);
         productsPage = new ProductsPage(driver);
         basketPage = new BasketPage(driver);
-
     }
 
     @AfterMethod
