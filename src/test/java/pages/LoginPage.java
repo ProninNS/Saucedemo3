@@ -14,19 +14,31 @@ public class LoginPage extends BasePage {
         super(driver);
     }
 
-    public void open() {
+    public LoginPage open() {
         driver.get(BASE_URL);
+
+
+        return this;
     }
 
-    public void login(User user) {
-        driver.findElement(loginInput).sendKeys(user.getName());
-        driver.findElement(passwordInput).sendKeys(user.getPassword());
+    public LoginPage login(User user) {
+        enterLogin(user.getName());
+        enterPassword(user.getPassword());
         driver.findElement(submitButton).click();
+
+        return this;
+    }
+
+    public void enterLogin(String login) {
+        driver.findElement(loginInput).sendKeys(login);
+    }
+
+    public void enterPassword(String password) {
+        driver.findElement(passwordInput).sendKeys(password);
     }
 
     public boolean isErrorDisplayed() {
         return driver.findElement(error).isDisplayed();
-
     }
 
     public String getErrorText() {

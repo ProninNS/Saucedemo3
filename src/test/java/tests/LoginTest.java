@@ -29,8 +29,9 @@ public class LoginTest extends BaseTest {
 
     @Test//(dataProvider = "correctLoginData", priority = 1, enabled = true, invocationCount = 1)
     public void chekCorrectLogin() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        loginPage
+                .open()
+                .login(withAdminPermission());
 
         assertTrue(productsPage.isTitleDisplayed());
         assertEquals(productsPage.getTitle(), "Products");

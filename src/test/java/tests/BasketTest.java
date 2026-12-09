@@ -15,7 +15,7 @@ public class BasketTest extends BaseTest {
     public void pageIsOpen() {
         loginPage.open();
         loginPage.login(withAdminPermission());
-        productsPage.switchToBasket();
+        productsPage.navigationPanel.switchToCart();
 
         assertTrue(basketPage.titleIsDisplayed());
         assertEquals(basketPage.getTitle(), "Your Cart");
@@ -36,7 +36,7 @@ public class BasketTest extends BaseTest {
             productsPage.addGoodsToCart(goods);
         }
 
-        productsPage.switchToBasket();
+        productsPage.navigationPanel.switchToCart();
         assertTrue(basketPage.getProductsNames().equals(goodsList));
         assertTrue(basketPage.getProductsNames().contains("Sauce Labs Bike Light"));
     }

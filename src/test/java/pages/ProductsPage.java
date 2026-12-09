@@ -38,8 +38,4 @@ public class ProductsPage extends BasePage {
     public String chekGoodsCount() {
         return driver.findElement(counter).getText();
     }
-
-    public void switchToBasket() {
-        driver.findElement(counter).click();
-    }
 }
