@@ -1,9 +1,11 @@
 package tests;
 
+import enums.TitleNaming;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import user.UserFactory;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static user.UserFactory.withAdminPermission;
@@ -34,7 +36,7 @@ public class LoginTest extends BaseTest {
                 .login(withAdminPermission());
 
         assertTrue(productsPage.isTitleDisplayed());
-        assertEquals(productsPage.getTitle(), "Products");
+        assertEquals(productsPage.getTitle(), PRODUCTS.getDisplayName());
     }
 
     @Test//(dataProvider = "incorrectLoginData", priority = 2, enabled = true, invocationCount = 1)

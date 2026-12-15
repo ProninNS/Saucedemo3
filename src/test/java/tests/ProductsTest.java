@@ -5,6 +5,7 @@ import user.UserFactory;
 
 import java.util.List;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.testng.Assert.assertEquals;
 import static user.UserFactory.withAdminPermission;
 
@@ -21,7 +22,7 @@ public class ProductsTest extends BaseTest {
         loginPage.open();
         loginPage.login(withAdminPermission());
 
-        assertEquals(productsPage.getTitle(), "Products");
+        assertEquals(productsPage.getTitle(), PRODUCTS.getDisplayName());
 
         productsPage.addGoodsToCart(5);
 

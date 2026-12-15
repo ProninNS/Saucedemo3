@@ -5,6 +5,7 @@ import user.UserFactory;
 
 import java.util.List;
 
+import static enums.TitleNaming.CART;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static user.UserFactory.withAdminPermission;
@@ -18,7 +19,7 @@ public class BasketTest extends BaseTest {
         productsPage.navigationPanel.switchToCart();
 
         assertTrue(basketPage.titleIsDisplayed());
-        assertEquals(basketPage.getTitle(), "Your Cart");
+        assertEquals(basketPage.getTitle(), CART.getDisplayName());
     }
 
     @Test
