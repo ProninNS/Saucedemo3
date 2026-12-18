@@ -19,8 +19,9 @@ public class ProductsTest extends BaseTest {
                         "Sauce Labs Bike Light",
                         "Sauce Labs Fleece Jacket");
 
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        loginPage
+                .open()
+                .login(withAdminPermission());
 
         assertEquals(productsPage.getTitle(), PRODUCTS.getDisplayName());
 

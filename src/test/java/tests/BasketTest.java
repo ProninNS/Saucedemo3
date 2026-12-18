@@ -1,7 +1,6 @@
 package tests;
 
 import org.testng.annotations.Test;
-import user.UserFactory;
 
 import java.util.List;
 
@@ -14,8 +13,9 @@ public class BasketTest extends BaseTest {
 
     @Test
     public void pageIsOpen() {
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        loginPage
+                .open()
+                .login(withAdminPermission());
         productsPage.navigationPanel.switchToCart();
 
         assertTrue(basketPage.titleIsDisplayed());
@@ -30,8 +30,9 @@ public class BasketTest extends BaseTest {
                         "Sauce Labs Bike Light",
                         "Sauce Labs Fleece Jacket");
 
-        loginPage.open();
-        loginPage.login(withAdminPermission());
+        loginPage
+                .open()
+                .login(withAdminPermission());
 
         for (String goods : goodsList) {
             productsPage.addGoodsToCart(goods);
